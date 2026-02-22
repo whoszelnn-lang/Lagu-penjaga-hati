@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            /* Background Biru Dongker */
+            background-color: #000000; 
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .typing-wrapper {
+            display: inline-block;
+            position: relative;
+        }
+
+        #text {
+            /* Warna Teks Putih */
+            color: white;
+            font-size: 32px;
+            white-space: pre;
+            margin: 0;
+        }
+
+        /* Kursor di samping teks */
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            background-color: white;
+            margin-left: 5px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="typing-wrapper">
+        <span id="text"></span><span class="cursor">&nbsp;</span>
+    </div>
+
+    <script>
+        const textElement = document.getElementById("text");
+        const phrase = "halloooooooow."; // Ganti teksnya di sini
+        let i = 0;
+
+        function typeWriter() {
+            if (i < phrase.length) {
+                textElement.innerHTML += phrase.charAt(i);
+                i++;
+                setTimeout(typeWriter, 150); // Kecepatan ngetik (ms)
+            }
+        }
+
+        typeWriter();
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        /* Mengatur tampilan layar agar hitam dan teks di tengah */
+        body {
+            background-color: black;
+            color: white;
+            display: flex;
+            flex-direction: column; /* Menyusun konten dari atas ke bawah */
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: monospace;
+        }
+
+        .teks {
+            font-size: 24px;
+            margin-bottom: 20px; /* Jarak antara teks dan tombol */
+        }
+
+        /* Desain tombol "tekan aku" */
+        .btn-lirik {
+            background-color: white;
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-family: monospace;
+            cursor: pointer;
+            border-radius: 5px;
+            text-decoration: none; /* Menghilangkan garis bawah link */
+            transition: 0.3s;
+        }
+
+        /* Efek saat tombol disentuh */
+        .btn-lirik:hover {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="teks"></div>
+
+    <!-- Tombol yang mengarah ke file lirik.html -->
+    <a href="lirik.html" class="btn-lirik">tekan aku</a>
+
+</body>
+</html>
+
+

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lirik Lagu</title>
+<style>
+    body {
+        background-color: black;
+        color: white;
+        /* Hapus flex center agar teks tidak di tengah */
+        margin: 0;
+        padding: 20px; /* Jarak dari pinggir layar */
+        font-family: 'Courier New', Courier, monospace;
+        text-align: left; /* Teks rata kiri */
+    }
+
+    #lirik-text {
+        font-size: 20px;
+        white-space: pre-wrap;
+        display: inline-block; /* Agar kursor tetap di samping teks terakhir */
+        border-right: 2px solid white;
+        padding-right: 5px;
+        animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+        50% { border-color: transparent; }
+    }
+</style>
+
+
+    </style>
+</head>
+<body>
+
+    <div id="lirik-text"></div>
+
+    <script>
+        // Ganti teks di bawah ini dengan lirik lagu pilihanmu
+        const lirik = "♡..\n♡kan ku arungi 7 laut samudra..♡\nkan ku daki pegunungan himalaya..♡\napa pun kan ku lakukan tuk diri mu sayang♡\n♡ oh penjaga hati kuuu...♡♡♡♡";
+      
+        
+        let i = 0;
+        const speed = 200; // Kecepatan ketik (dalam milidetik)
+
+        function typeWriter() {
+            if (i < lirik.length) {
+                document.getElementById("lirik-text").innerHTML += lirik.charAt(i);
+                i++;
+                setTimeout(typeWriter, speed);
+            }
+        }
+
+        // Mulai animasi saat halaman terbuka
+        window.onload = typeWriter;
+    </script>
+<body>
+    <!-- Taruh di sini (di atas penutup body) -->
+    <div id="container-gambar" style="margin-top: 20px;">
+        <img src="nadhif.jpeg" style="width: 150px; border-radius: 10px; display: block;">
+        <audio controls>
+  <source src="tiktok.mp3" type="audio/mpeg">
+  Browser kamu tidak mendukung pemutaran audio.
+</audio>
+
+    </div>
+
+</body>
+</html>
